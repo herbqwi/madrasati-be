@@ -8,6 +8,7 @@ import { serve } from 'bun';
 import { logger } from '@/lib/logger';
 import { appRouter } from '@/trpc/router';
 import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
+import { createContext } from '@/trpc/context';
 import { secure } from '@/routes/secure';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import { drizzle } from 'drizzle-orm/postgres-js';
@@ -39,7 +40,7 @@ app.use('/trpc/*', (c) =>
     endpoint: '/trpc',
     router: appRouter,
     req: c.req.raw,
-    createContext: () => ({})
+    createContext: ({ req }) => createContext({ req })
   })
 );
 

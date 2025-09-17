@@ -10,10 +10,13 @@
     "migrate:push": "bunx drizzle-kit up --config=drizzle.config.ts",
     "migrate:studio": "bunx drizzle-kit studio --config=drizzle.config.ts",
     "migrate:run": "bun run src/db/migrate.ts",
-    "test": "bun test"
+    "seed": "bun run src/db/seed.ts",
+    "test": "bun test",
+    "test:api": "bun run test.ts"
   },
   "dependencies": {
     "@hono/zod-validator": "^0.2.2",
+    "@trpc/client": "^10.45.2",
     "@trpc/server": "^10.45.2",
     "bcryptjs": "^2.4.3",
     "dotenv": "^16.4.5",
